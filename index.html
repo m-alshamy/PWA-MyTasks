@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>مهامي</title>
+<meta name="theme-color" content="#9EE2E2">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>مهامي</h1>
+    <button id="theme" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+  </header>
+  <section class="progress">
+    <p id="count" aria-live="polite"></p>
+    <div class="bar"><div id="fill"></div></div>
+  </section>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-f="all">الكل</button>
+    <button role="tab" data-f="active">الجارية</button>
+    <button role="tab" data-f="done">المكتملة</button>
+  </nav>
+  <main id="list"></main>
+  <footer>developed by elshami</footer>
+  <button id="add">+ إضافة</button>
+  <div id="toast" role="status" hidden><span>حُذفت المهمة</span><button id="undo">تراجع</button></div>
+</div>
+<div class="scrim" id="scrim">
+  <form class="sheet" id="form" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="handle"></div>
+    <h2 id="sheetTitle"></h2>
+    <input id="input" maxlength="200" placeholder="ماذا تريد أن تنجز؟" autocomplete="off" enterkeyhint="done">
+    <label for="when">ذكّرني في (اختياري)</label>
+    <input id="when" type="datetime-local">
+    <div class="actions"><button class="save">حفظ</button><button type="button" id="cancel">إلغاء</button></div>
+  </form>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
